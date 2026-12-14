@@ -42,7 +42,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion) {
+    const isLowEndOrTouch =
+      reducedMotion ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      (typeof navigator.hardwareConcurrency === "number" &&
+        navigator.hardwareConcurrency <= 2);
+
+    if (isLowEndOrTouch) {
       lenisRef.current = null;
       return;
     }
@@ -82,18 +88,18 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         }
         if (typeof target === "string") {
           const el = document.querySelector(target);
-          el?.scrollIntoView({ behavior: "auto" });
+          el?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
         } else if (target instanceof HTMLElement) {
-          target.scrollIntoView({ behavior: "auto" });
+          target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
         } else if (typeof target === "number") {
-          window.scrollTo({ top: target, behavior: "auto" });
+          window.scrollTo({ top: target, behavior: reducedMotion ? "auto" : "smooth" });
         }
       },
       start: () => lenisRef.current?.start(),
       stop: () => lenisRef.current?.stop(),
       getInstance: () => lenisRef.current,
     }),
-    []
+    [reducedMotion]
   );
 
   return (

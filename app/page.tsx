@@ -1,4 +1,3 @@
-import { SubtleBackdrop } from "@/components/canvas/SubtleBackdrop";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -14,9 +13,6 @@ export default function Home() {
   return (
     <>
       <HelloIntroCurtain />
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <SubtleBackdrop />
-      </div>
       <Navbar />
       <main className="relative z-10 flex-1">
         <HeroSection />
@@ -27,9 +23,7 @@ export default function Home() {
         <EducationSection />
         <ContactSection />
       </main>
-      <div className="relative z-10">
-        <Footer />
-      </div>
+      <Footer />
     </>
   );
 }

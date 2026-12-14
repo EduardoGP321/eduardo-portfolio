@@ -5,12 +5,14 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 interface SectionHeadingProps {
+  index?: string;
   eyebrow: string;
   title: string;
   subtitle?: string;
 }
 
 export function SectionHeading({
+  index,
   eyebrow,
   title,
   subtitle,
@@ -25,38 +27,37 @@ export function SectionHeading({
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 85%",
+          start: "top 86%",
           once: true,
         },
       });
 
-      tl.from("[data-heading-eyebrow]", {
-        y: 12,
-        opacity: 0,
-        duration: 0.5,
+      tl.from("[data-heading-bullet]", {
+        scale: 0,
+        duration: 0.4,
         ease: "power3.out",
-        clearProps: "transform,opacity",
+        clearProps: "transform",
       })
+        .from(
+          "[data-heading-eyebrow]",
+          {
+            opacity: 0,
+            x: -8,
+            duration: 0.45,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+          },
+          "-=0.25"
+        )
         .from(
           "[data-heading-title]",
           {
-            yPercent: 100,
-            opacity: 0,
+            yPercent: 112,
             duration: 0.75,
             ease: "power4.out",
-            clearProps: "transform,opacity",
-          },
-          "-=0.3"
-        )
-        .from(
-          "[data-heading-rule]",
-          {
-            scaleX: 0,
-            duration: 0.7,
-            ease: "power3.inOut",
             clearProps: "transform",
           },
-          "-=0.45"
+          "-=0.3"
         );
 
       if (subtitle) {
@@ -65,7 +66,7 @@ export function SectionHeading({
           {
             y: 14,
             opacity: 0,
-            duration: 0.6,
+            duration: 0.55,
             ease: "power3.out",
             clearProps: "transform,opacity",
           },
@@ -77,37 +78,45 @@ export function SectionHeading({
   );
 
   return (
-    <div ref={containerRef} className="max-w-2xl">
-      <p
-        data-heading-eyebrow
-        className=" text-xs font-medium tracking-[0.18em] text-accent uppercase"
-      >
-        {eyebrow}
-      </p>
-
-      <div className="mt-3 overflow-hidden">
-        <h2
-          data-heading-title
-          className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-        >
-          {title}
-        </h2>
+    <div ref={containerRef} className="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div className="lg:col-span-4">
+        <div className="inline-flex items-center gap-2.5">
+          <span
+            data-heading-bullet
+            aria-hidden="true"
+            className="h-2 w-2 shrink-0 bg-brand"
+          />
+          <p
+            data-heading-eyebrow
+            className=" text-xs font-medium tracking-[0.06em] text-foreground uppercase"
+          >
+            {eyebrow}
+            {index ? (
+              <span className="ml-2 text-muted">/ ({index})</span>
+            ) : null}
+          </p>
+        </div>
       </div>
 
-      <div
-        data-heading-rule
-        aria-hidden="true"
-        className="mt-4 h-[2px] w-16 origin-left rounded-full bg-gradient-to-r from-[#34D399] via-[#FB923C] to-[#6366F1]"
-      />
+      <div className="lg:col-span-8">
+        <div className="overflow-clip pb-1">
+          <h2
+            data-heading-title
+            className="text-[clamp(2.15rem,4.6vw,4.4rem)] leading-[1.04] font-normal tracking-[-0.025em] text-foreground"
+          >
+            {title}
+          </h2>
+        </div>
 
-      {subtitle ? (
-        <p
-          data-heading-subtitle
-          className="mt-4 text-base leading-relaxed text-muted"
-        >
-          {subtitle}
-        </p>
-      ) : null}
+        {subtitle ? (
+          <p
+            data-heading-subtitle
+            className="mt-4 max-w-2xl text-base leading-[1.45] tracking-[-0.015em] text-muted sm:text-lg"
+          >
+            {subtitle}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }

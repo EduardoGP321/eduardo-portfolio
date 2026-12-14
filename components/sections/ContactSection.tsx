@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { Download, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { RollText } from "@/components/ui/RollText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -35,80 +36,74 @@ export function ContactSection() {
   );
 
   return (
-    <section
-      id="contacto"
-      ref={sectionRef}
-      className="border-t border-border py-24 lg:py-32"
-    >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="rounded-2xl border border-border bg-surface p-8 sm:p-12">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                eyebrow={t.contact.eyebrow}
-                title={t.contact.title}
-                subtitle={t.contact.subtitle}
+    <section id="contacto" ref={sectionRef} className="py-24 lg:py-36">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <SectionHeading
+          index="06"
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          subtitle={t.contact.subtitle}
+        />
+
+        <div
+          data-contact-reveal
+          className="mt-14 grid gap-10 border-t border-dashed border-border-dashed pt-12 lg:mt-20 lg:grid-cols-12 lg:items-center lg:pt-16"
+        >
+          <div className="flex flex-wrap items-stretch gap-3 lg:col-span-7">
+            <a
+              href={siteConfig.cvUrl}
+              download="CV-Eduardo-Gomez-Palacios"
+              className="group flex min-w-[225px] items-center justify-between gap-6 bg-brand px-6 py-4 text-sm font-medium text-white transition-colors hover:bg-accent"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <RollText>{t.contact.downloadCv}</RollText>
+              </span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-250 group-hover:translate-x-1"
+                aria-hidden="true"
               />
+            </a>
 
-              <div
-                data-contact-reveal
-                className="mt-8 flex flex-wrap items-center gap-4"
-              >
-                <a
-                  href={siteConfig.cvUrl}
-                  download="CV-Eduardo-Gomez-Palacios"
-                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  {t.contact.downloadCv}
-                </a>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="group flex min-w-[215px] items-center justify-between gap-6 border border-border-strong bg-contrast px-6 py-4 text-sm font-medium text-white transition-colors hover:border-brand hover:bg-brand dark:bg-surface dark:text-foreground dark:hover:bg-brand dark:hover:text-white"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <RollText>{t.contact.sendEmail}</RollText>
+              </span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-250 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
 
+          <dl className="divide-y divide-dashed divide-border-dashed border border-border bg-surface lg:col-span-5">
+            <div className="p-5 sm:p-6">
+              <dt className=" text-[11px] tracking-[0.06em] text-muted uppercase">
+                01 / {t.contact.directEmailLabel}
+              </dt>
+              <dd className="mt-1.5">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-background/60 px-5 py-3 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
+                  className="text-sm font-medium text-foreground transition-colors hover:text-brand sm:text-base"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  {t.contact.sendEmail}
+                  {siteConfig.email}
                 </a>
-              </div>
+              </dd>
             </div>
 
-            <div
-              data-contact-reveal
-              className="space-y-5 border-t border-border pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10"
-            >
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-accent">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className=" text-xs text-muted uppercase">
-                    {t.contact.directEmailLabel}
-                  </p>
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="mt-1 inline-block text-sm font-medium text-foreground transition-colors hover:text-accent"
-                  >
-                    {siteConfig.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-accent">
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className=" text-xs text-muted uppercase">
-                    {t.contact.locationLabel}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-foreground">
-                    {siteConfig.location}
-                  </p>
-                </div>
-              </div>
+            <div className="p-5 sm:p-6">
+              <dt className=" text-[11px] tracking-[0.06em] text-muted uppercase">
+                02 / {t.contact.locationLabel}
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium text-foreground sm:text-base">
+                {siteConfig.location}
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
     </section>
